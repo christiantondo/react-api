@@ -1,18 +1,20 @@
-import { useState, UseEffect, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import axios from 'axios'
 
 function App() {
 
-	function mounted() {
-		console.log("Applicazione montata correttamente");
+	const [actresses, setActresses] = useState([]);
 
-		const apiUrl = "https://lanciweb.github.io/demo/api/actresses/"
+	function mounted() {
+		const apiUrl = "https://lanciweb.github.io/demo/api/actresses/";
 
 		axios.get(apiUrl).then(response => {
-			console.log("Ricevuti dati da API: ", response.data);
+
+			setActresses(response.data);
+			console.log("Ricevuti dati da API: ", actresses);
 
 		}).catch(error => {
-			console.log("Ricevuti dati da API", error.message);
+			console.log("Ops...qualcosa è andato storto.", error.message);
 		})
 	}
 
