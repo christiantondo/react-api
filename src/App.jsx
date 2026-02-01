@@ -10,8 +10,8 @@ function App() {
 
 		axios.get(apiUrl).then(response => {
 
+			console.log("Ricevuti dati da API: ", response.data);
 			setActresses(response.data);
-			console.log("Ricevuti dati da API: ", actresses);
 
 		}).catch(error => {
 			console.log("Ops...qualcosa è andato storto.", error.message);
@@ -23,6 +23,7 @@ function App() {
 	return (
 		<>
 			<h1>Hello React Api</h1>
+			{actresses.map(actress => <div>{actress.name}</div>)}
 		</>
 	)
 }
