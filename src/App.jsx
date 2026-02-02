@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react'
-import axios from 'axios'
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 
 function App() {
 
@@ -31,8 +31,12 @@ function App() {
 						<h2>{actress.name}</h2>
 						<p>{actress.birth_year} {actress.nationality}</p>
 						<p>{actress.biography}</p>
-						<p>{actress.awards}</p>
-						<p>{actress.most_famous_movies}</p>
+						<p>Awards: {actress.awards}</p>
+						<p>Known for:
+							<ul>
+								{actress.most_famous_movies.map(movie => <li>{movie}</li>)}
+							</ul>
+						</p>
 					</div>)}
 			</div>
 		</div>
