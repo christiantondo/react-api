@@ -45,11 +45,11 @@ function App() {
 						<p>{actress.birth_year} {actress.nationality}</p>
 						<p>{actress.biography}</p>
 						<p>Awards: {actress.awards}</p>
-						<p>Known for:
+						<div>Known for:
 							<ul>
 								{actress.most_famous_movies.map(movie => <li>{movie}</li>)}
 							</ul>
-						</p>
+						</div>
 					</div>)}
 			</div>
 
@@ -59,14 +59,14 @@ function App() {
 					<div className='card' key={actor.id}>
 						<img src={actor.image} className='image' />
 						<h3>{actor.name}</h3>
-						<p>{actor.birth_year} {actress.nationality}</p>
+						<p>{actor.birth_year} {actor.nationality}</p>
 						<p>{actor.biography}</p>
-						<p>Awards: {actor.awards}</p>
-						<p>Known for:
+						<p>Awards: {actor.awards.join(", ")}</p>
+						<div>Known for:
 							<ul>
-								{actor.most_famous_movies.map(movie => <li>{movie}</li>)}
+								{actor.known_for.map(movie => <li>{movie}</li>)}
 							</ul>
-						</p>
+						</div>
 					</div>)}
 			</div>
 		</div>
