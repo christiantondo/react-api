@@ -21,10 +21,21 @@ function App() {
 	useEffect(mounted, [])
 
 	return (
-		<>
+		<div>
 			<h1>Hello React Api</h1>
-			{actresses.map(actress => <div>{actress.name}</div>)}
-		</>
+
+			<div className="flex-container flex-wrap gap-1">
+				{actresses.map(actress =>
+					<div className='card' key={actress.id}>
+						<img src={actress.image} className='image' />
+						<h2>{actress.name}</h2>
+						<p>{actress.birth_year} {actress.nationality}</p>
+						<p>{actress.biography}</p>
+						<p>{actress.awards}</p>
+						<p>{actress.most_famous_movies}</p>
+					</div>)}
+			</div>
+		</div>
 	)
 }
 
