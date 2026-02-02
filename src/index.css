@@ -51,11 +51,15 @@ btn:hover {
 }
 
 .card {
-	width: calc(100% - 2rem) / 3;
+	width: calc((100% - 2rem) / 3);
 	padding: 1rem;
 	background-color: #333;
 }
 
 .card .image {
 	width: 100%;
+}
+
+.card p {
+	margin: 0.5rem 0;
 }
